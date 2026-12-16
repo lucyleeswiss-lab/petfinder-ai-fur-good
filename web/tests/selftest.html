@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FurFund self-test — JS inference vs the notebook</title>
+<style>
+  body { font: 14px/1.5 ui-sans-serif, system-ui, sans-serif; margin: 24px; color: #10201d; background: #f6f4ee; }
+  h1 { font-size: 1.2rem; margin: 0 0 4px; }
+  p.lead { color: #435855; margin: 0 0 18px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; border-radius: 10px; overflow: hidden; margin-bottom: 18px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e5df; font-variant-numeric: tabular-nums; }
+  th { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: #6d807c; }
+  .pass { color: #0f5f57; font-weight: 700; }
+  .fail { color: #a4442f; font-weight: 700; }
+  #verdict { font-size: 1.05rem; font-weight: 700; padding: 12px 14px; border-radius: 10px; background: #fff; border: 1px solid #e2e5df; margin-bottom: 18px; }
+  #verdict.pass { background: #e6f1ee; border-color: #b9d3cd; }
+  #verdict.fail { background: #fbe7e1; border-color: #e8c3b8; }
+  code { background: #eef1ec; padding: 1px 4px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<h1>FurFund self-test</h1>
+<p class="lead">Compares the browser inference against the values the notebook produced from scikit-learn and the
+exported JSON: tree traversal (<code>model.js</code>), featurisation (<code>features.js</code>), calibration and
+expected waiting days.</p>
+<div id="verdict">running…</div>
+<div id="out"></div>
+<script type="module">
+import { rawMargins, predict, dayBand, speedScore } from "../model.js";
+import { featurize } from "../features.js";
+
+const j = async (p) => (await fetch(p, { cache: "no-store" })).json();
+const rows = [];
+let allPass = true;
+
+function check(name, ok, detail) {
+  if (!ok) allPass = false;
+  rows.push({ name, ok, detail });
+}
+
+function maxDiff(a, b) {
+  let m = 0;
+  a.forEach((v, i) => { m = Math.max(m, Math.abs(v - b[i])); });
+  return m;
+}
+
+try {
+  const [model, calibration, catalog, samples, parity] = await Promise.all([
+    j("../model.json"), j("../calibration.json"), j("../catalog.json"),
+    j("../samples.json"), j("parity_sample.json"),
+  ]);
+
+  // 1. tree traversal parity against scikit-learn margins
+  let worst = 0;
+  parity.rows.forEach((row, i) => {
+    worst = Math.max(worst, maxDiff(rawMargins(model, row), parity.expected_raw_margins[i]));
+  });
+  check("tree traversal vs the notebook fixture (25 rows × 4 hazards)", worst < 1e-4, worst.toExponential(2) + " max |Δ|");
+
+  // 2. per-preset featurisation and prediction
+  for (const s of samples) {
+    const row = featurize(s.record, model, catalog);
+    const featureDiff = Object.entries(s.expected_features)
+      .reduce((m, [k, v]) => Math.max(m, Math.abs(row[model.features.indexOf(k)] - v)), 0);
+    check(`features · ${s.name}`, featureDiff < 1e-6, featureDiff.toExponential(2) + " max |Δ|");
+
+    const pred = predict(model, calibration, row);
+    const p30 = Math.abs(pred.p30 - s.expected_p30);
+    check(`P(≤30 days) · ${s.name}`, p30 < 1e-5, `${pred.p30.toFixed(6)} vs ${s.expected_p30} (Δ ${p30.toExponential(1)})`);
+
+    const probDiff = maxDiff(pred.probs, s.expected_probs);
+    check(`class probabilities · ${s.name}`, probDiff < 1e-5, probDiff.toExponential(2) + " max |Δ|");
+
+    const dayDiff = Math.abs(pred.expectedDays - s.expected_days);
+    check(`expected days · ${s.name}`, dayDiff < 1e-3, `${pred.expectedDays.toFixed(3)} vs ${s.expected_days}`);
+
+    const band = dayBand(pred.probs);
+    check(`day band ordering · ${s.name}`, band.p25 <= band.p50 && band.p50 <= band.p75,
+      `${band.p25.toFixed(1)} ≤ ${band.p50.toFixed(1)} ≤ ${band.p75.toFixed(1)}`);
+    check(`score · ${s.name}`, speedScore(pred.p30) === Math.round(s.expected_p30 * 100), `${speedScore(pred.p30)}/100`);
+  }
+
+  // 3. edge case: empty profile must still produce a valid distribution
+  const empty = featurize({ Type: 2, Age: 0, Breed1: 0, Breed2: 0, Gender: 3, Color1: 0, Color2: 0, Color3: 0,
+    MaturitySize: 0, FurLength: 0, Vaccinated: 3, Dewormed: 3, Sterilized: 3, Health: 0, Quantity: 1,
+    Fee: 0, State: 0, VideoAmt: 0, Description: "", PetID: null, Name: null, PhotoAmt: 0 }, model, catalog);
+  const p = predict(model, calibration, empty);
+  const sum = p.probs.reduce((a, b) => a + b, 0);
+  check("edge case: blank profile yields a valid distribution", Number.isFinite(p.p30) && Math.abs(sum - 1) < 1e-6,
+    `Σp = ${sum.toFixed(8)}, p30 = ${p.p30.toFixed(4)}`);
+} catch (err) {
+  allPass = false;
+  check("run without throwing", false, String(err && err.message ? err.message : err));
+}
+
+const verdict = document.getElementById("verdict");
+verdict.textContent = allPass ? `PASS — ${rows.length} checks` : "FAIL — see rows below";
+verdict.className = allPass ? "pass" : "fail";
+
+const out = document.getElementById("out");
+out.innerHTML = `<table><thead><tr><th>check</th><th>result</th><th>evidence</th></tr></thead><tbody>${
+  rows.map((r) => `<tr><td>${r.name}</td><td class="${r.ok ? "pass" : "fail"}">${r.ok ? "pass" : "fail"}</td><td>${r.detail}</td></tr>`).join("")
+}</tbody></table>`;
+window.__selftest = { pass: allPass, checks: rows.length };
+</script>
+</body>
+</html>

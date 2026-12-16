@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FurFund — viewport check</title>
+<style>
+  body { margin: 0; font: 13px/1.4 ui-sans-serif, system-ui, sans-serif; background: #e8e6df; color: #10201d; }
+  .row { display: flex; gap: 20px; align-items: flex-start; padding: 16px; }
+  .device { background: #fff; border-radius: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.12); overflow: hidden; }
+  .label { padding: 8px 12px; font-weight: 700; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: #6d807c; }
+  iframe { border: 0; display: block; background: #f6f4ee; }
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="device">
+    <div class="label">Phone · 390 × 844</div>
+    <iframe src="../index.html" width="390" height="844" title="phone viewport"></iframe>
+  </div>
+  <div class="device">
+    <div class="label">Tablet · 834 × 844</div>
+    <iframe src="../index.html" width="834" height="844" title="tablet viewport"></iframe>
+  </div>
+</div>
+</body>
+</html>

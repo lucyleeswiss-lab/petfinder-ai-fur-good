@@ -1,0 +1,47 @@
+[
+ {
+  "max_iter": 350,
+  "leaves": 31,
+  "nodes": 85400,
+  "qwk": 0.3131,
+  "macro_f1": 0.2868,
+  "auc_30d": 0.6744,
+  "json_kb_est": 2168.0
+ },
+ {
+  "max_iter": 200,
+  "leaves": 31,
+  "nodes": 48800,
+  "qwk": 0.323,
+  "macro_f1": 0.2886,
+  "auc_30d": 0.6807,
+  "json_kb_est": 1239.0
+ },
+ {
+  "max_iter": 150,
+  "leaves": 15,
+  "nodes": 17400,
+  "qwk": 0.3275,
+  "macro_f1": 0.2862,
+  "auc_30d": 0.6893,
+  "json_kb_est": 442.0
+ },
+ {
+  "max_iter": 100,
+  "leaves": 15,
+  "nodes": 11600,
+  "qwk": 0.3269,
+  "macro_f1": 0.2829,
+  "auc_30d": 0.6901,
+  "json_kb_est": 295.0
+ },
+ {
+  "max_iter": 80,
+  "leaves": 15,
+  "nodes": 9280,
+  "qwk": 0.3284,
+  "macro_f1": 0.2825,
+  "auc_30d": 0.6896,
+  "json_kb_est": 236.0
+ }
+]

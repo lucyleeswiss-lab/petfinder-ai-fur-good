@@ -18,7 +18,10 @@ scripts/02_model.py          grouped-CV baselines + ordinal gradient-boosting mo
                              → data/model_results.json
 scripts/03_photo_pilot.py    photo-quality pilot on a sampled set of listing photos
                              → data/photo_pilot.json, data/photo_features.csv
-docs/design.md               product + cost design (Korean; the working design doc)
+scripts/04_export_model.py   export the shipped model to web/model.json (+ parity fixture)
+scripts/05_size_sweep.py     model size vs accuracy sweep → data/model_size_sweep.json
+web/model.json, model.js     the model and its browser-side inference (277 KB / 69 KB gzipped)
+docs/design.md               product, serving and cost design
 docs/rules-and-rubric.md     verified competition constraints summarized in English
 data/*.json                  machine-readable results behind every number quoted
 ```
@@ -61,6 +64,11 @@ Actionable counterfactuals (held-out fold, n=2,999, base P(adopted ≤30 d) = 0.
 description ≥ 60 words **+1.9 pp**, resolve vaccination status **+1.0 pp**, fee → 0 **+0.9 pp**,
 ≥ 3 photos **+0.7 pp**, add a video **+0.1 pp**.
 
+Browser serving: the four hazard models export to 11,600 tree nodes = 277 KB of JSON
+(68.6 KB gzipped) and are evaluated in plain JavaScript; the exported trees reproduce
+scikit-learn's raw margins to 8.4e-06. Smaller trees were both cheaper and slightly more
+accurate (see the sweep table in `docs/design.md`), which is the whole zero-cost argument.
+
 Honest negative result: classical photo statistics (brightness, contrast, Laplacian variance,
 colourfulness, resolution, file size) on 539 sampled listing photos show **no usable
 correlation** with adoption speed (|Spearman ρ| ≤ 0.11, all p > 0.05, 296 pets, sampled classes
@@ -75,6 +83,8 @@ pip install --user pandas numpy scipy scikit-learn pillow
 python3 scripts/01_eda.py
 python3 scripts/02_model.py
 python3 scripts/03_photo_pilot.py    # needs the Kaggle API and a joined competition
+python3 scripts/05_size_sweep.py     # ~3 min: size/accuracy trade-off
+python3 scripts/04_export_model.py   # writes web/model.json
 ```
 
 ## Status

@@ -47,13 +47,28 @@ Counterfactual lift measured on a held-out fold (n = 2,999, base P(≤30 d) = 0.
 description ≥ 60 words **+1.9 pp**, resolve vaccination status **+1.0 pp**, fee → 0 **+0.9 pp**,
 ≥ 3 photos **+0.7 pp**, add a video **+0.1 pp**.
 
-### Serving the model for $0
+### Serving the model for $0 (measured, not estimated)
 
-The tree ensemble is exported to compact JSON (each node is
-`[feature, threshold, left, right, value]`, ≈22 bytes) and evaluated by a few hundred lines of
-plain JavaScript in the browser. 100 boosting iterations × 5 classes ≈ 64 KB; the four ordinal
-models total ≈ 250 KB, 60–90 KB gzipped. No API key, no inference server, no per-request cost.
-ONNX Runtime Web is only needed if a learned image embedding model is added later.
+The tree ensemble is exported to compact JSON (`web/model.json`, format
+`{base, trees:[[[feature, threshold, left, right, value], ...]]}`) and evaluated by plain
+JavaScript (`web/model.js`), with no library and no server.
+
+Size/accuracy sweep (`scripts/05_size_sweep.py`, same grouped CV; JSON size is the exact
+download for that configuration):
+
+| boosting iters × leaves | nodes | JSON | QWK | macro-F1 | AUC (≤30 d) |
+|---|---|---|---|---|---|
+| 350 × 31 | 85,400 | 2.17 MB | 0.313 | 0.287 | 0.674 |
+| 200 × 31 | 48,800 | 1.24 MB | 0.323 | 0.289 | 0.681 |
+| 150 × 15 | 17,400 | 442 KB | 0.328 | 0.286 | 0.689 |
+| **100 × 15 (shipped)** | **11,600** | **277 KB (68.6 KB gzip)** | **0.327** | **0.283** | **0.690** |
+| 80 × 15 | 9,280 | 236 KB | 0.328 | 0.283 | 0.690 |
+
+Smaller trees are both cheaper and more accurate here, which is the Budget Deployment argument
+in one table. The shipped export reproduces scikit-learn's raw margins to 8.4e-06 on held-out
+rows, and the traversal costs ~0.24 ms per pet for all four hazards **in Python** (JavaScript on
+the same node count is faster). ONNX Runtime Web is only needed if a learned image embedding
+model is added later.
 
 ## 3. Cost per 1,000 users
 

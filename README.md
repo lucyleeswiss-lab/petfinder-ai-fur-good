@@ -12,6 +12,7 @@ visitor's browser, so the running cost is $0.
 - GitHub: https://github.com/lucyleeswiss-lab/petfinder-ai-fur-good
 - Live demo (GitHub Pages): **https://lucyleeswiss-lab.github.io/petfinder-ai-fur-good/**
 - Live self-test: https://lucyleeswiss-lab.github.io/petfinder-ai-fur-good/tests/selftest.html
+- 3-minute demo video (YouTube, public): https://youtu.be/yB1D8HPQxnE
 
 ![FurFund — desktop](docs/screenshots/desktop-default.png)
 
@@ -180,4 +181,4 @@ raised, cost RM 0.
 - [x] Hosting: GitHub Pages (`gh-pages` branch, `web/` served at the site root) →
       https://lucyleeswiss-lab.github.io/petfinder-ai-fur-good/
 - [x] Writeup → docs/WRITEUP.md (≤1,500 words)
-- [ ] 3-minute demo video (recorded locally, not committed), Media Gallery
+- [x] 3-minute demo video → https://youtu.be/yB1D8HPQxnE (public on YouTube, 2:43, 720p), Media Gallery

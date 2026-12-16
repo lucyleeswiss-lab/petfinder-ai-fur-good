@@ -3,6 +3,7 @@
 **PetFinder.my — AI Fur Good (Kaggle Research Hackathon)**
 
 - Live demo: https://lucyleeswiss-lab.github.io/petfinder-ai-fur-good/
+- 3-minute demo video: https://youtu.be/yB1D8HPQxnE
 - Repository: https://github.com/lucyleeswiss-lab/petfinder-ai-fur-good
 - Reproduction notebook: `notebooks/furfund_v1_reproduce.ipynb`
 

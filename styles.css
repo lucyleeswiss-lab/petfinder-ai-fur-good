@@ -64,10 +64,19 @@ code { font: .9em ui-monospace, SFMono-Regular, Menlo, monospace; background: #e
 /* ───────── layout ───────── */
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   padding: 24px 0 40px;
   align-items: start;
+}
+/* The intake form and the score card share a row; the sticky score card is bounded by this
+   wrapper, so it scrolls away before the wide sections (fix list, fund, share) arrive. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  min-width: 0;
 }
 .card {
   background: var(--card);
@@ -251,7 +260,7 @@ code { font: .9em ui-monospace, SFMono-Regular, Menlo, monospace; background: #e
 
 /* ───────── responsive ───────── */
 @media (max-width: 1000px) {
-  .layout { grid-template-columns: 1fr; }
+  .hero { grid-template-columns: 1fr; }
   .score { position: static; order: -1; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fund-grid, .donate, .share-grid { grid-template-columns: 1fr; }

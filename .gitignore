@@ -8,3 +8,7 @@ __pycache__/
 internal/
 data/images/
 data/file_list.json
+
+# large demo video (delivered via chat, not committed)
+docs/furfund_demo_3min.mp4
+docs/voice_test.mp3

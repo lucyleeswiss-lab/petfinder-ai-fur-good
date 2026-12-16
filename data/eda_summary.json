@@ -1,0 +1,260 @@
+{
+ "shapes": {
+  "train": [
+   14993,
+   24
+  ],
+  "test": [
+   3972,
+   23
+  ]
+ },
+ "columns": [
+  "Type",
+  "Name",
+  "Age",
+  "Breed1",
+  "Breed2",
+  "Gender",
+  "Color1",
+  "Color2",
+  "Color3",
+  "MaturitySize",
+  "FurLength",
+  "Vaccinated",
+  "Dewormed",
+  "Sterilized",
+  "Health",
+  "Quantity",
+  "Fee",
+  "State",
+  "RescuerID",
+  "VideoAmt",
+  "Description",
+  "PetID",
+  "PhotoAmt",
+  "AdoptionSpeed"
+ ],
+ "test_columns": [
+  "Type",
+  "Name",
+  "Age",
+  "Breed1",
+  "Breed2",
+  "Gender",
+  "Color1",
+  "Color2",
+  "Color3",
+  "MaturitySize",
+  "FurLength",
+  "Vaccinated",
+  "Dewormed",
+  "Sterilized",
+  "Health",
+  "Quantity",
+  "Fee",
+  "State",
+  "RescuerID",
+  "VideoAmt",
+  "Description",
+  "PetID",
+  "PhotoAmt"
+ ],
+ "target_counts": {
+  "0": 410,
+  "1": 3090,
+  "2": 4037,
+  "3": 3259,
+  "4": 4197
+ },
+ "target_pct": {
+  "0": 2.73,
+  "1": 20.61,
+  "2": 26.93,
+  "3": 21.74,
+  "4": 27.99
+ },
+ "missing_pct": {
+  "Name": 8.437,
+  "Description": 0.087
+ },
+ "rescuer_count": 5595,
+ "rescuer_top10_share_pct": 12.72,
+ "photo_amt": {
+  "mean": 3.89,
+  "median": 3.0,
+  "zero_share_pct": 2.27,
+  "max": 30.0
+ },
+ "video_amt_nonzero_pct": 3.83,
+ "fee_nonzero_pct": 15.54,
+ "type_counts": {
+  "1": 8132,
+  "2": 6861
+ },
+ "desc_words": {
+  "median": 44.0,
+  "mean": 62.95,
+  "empty_pct": 0.09,
+  "under_20_words_pct": 23.1
+ },
+ "desc_malay_marker_pct": 3.13,
+ "desc_unique": 14032,
+ "adoption_speed_by_photo_bin": {
+  "(-1.001, 0.0]": {
+   "mean_speed": 3.109,
+   "n": 341
+  },
+  "(0.0, 1.0]": {
+   "mean_speed": 2.601,
+   "n": 3075
+  },
+  "(1.0, 2.0]": {
+   "mean_speed": 2.52,
+   "n": 2518
+  },
+  "(2.0, 3.0]": {
+   "mean_speed": 2.486,
+   "n": 2511
+  },
+  "(3.0, 5.0]": {
+   "mean_speed": 2.438,
+   "n": 4028
+  },
+  "(5.0, 8.0]": {
+   "mean_speed": 2.44,
+   "n": 1367
+  },
+  "(8.0, 30.0]": {
+   "mean_speed": 2.539,
+   "n": 1153
+  }
+ },
+ "adoption_speed_by_age_bin": {
+  "(-1.001, 2.0]": {
+   "mean_speed": 2.236,
+   "n": 5986
+  },
+  "(2.0, 6.0]": {
+   "mean_speed": 2.582,
+   "n": 4228
+  },
+  "(6.0, 12.0]": {
+   "mean_speed": 2.867,
+   "n": 1997
+  },
+  "(12.0, 24.0]": {
+   "mean_speed": 2.82,
+   "n": 1241
+  },
+  "(24.0, 60.0]": {
+   "mean_speed": 2.726,
+   "n": 1149
+  },
+  "(60.0, 120.0]": {
+   "mean_speed": 2.697,
+   "n": 366
+  }
+ },
+ "adoption_speed_by_vaccinated": {
+  "1": {
+   "mean_speed": 2.67,
+   "n": 5898
+  },
+  "2": {
+   "mean_speed": 2.362,
+   "n": 7227
+  },
+  "3": {
+   "mean_speed": 2.629,
+   "n": 1868
+  }
+ },
+ "adoption_speed_by_sterilized": {
+  "1": {
+   "mean_speed": 2.902,
+   "n": 3101
+  },
+  "2": {
+   "mean_speed": 2.362,
+   "n": 10077
+  },
+  "3": {
+   "mean_speed": 2.716,
+   "n": 1815
+  }
+ },
+ "adoption_speed_by_fee": {
+  "(-1.001, 0.0]": {
+   "mean_speed": 2.507,
+   "n": 12663
+  },
+  "(0.0, 50.0]": {
+   "mean_speed": 2.523,
+   "n": 954
+  },
+  "(50.0, 100.0]": {
+   "mean_speed": 2.762,
+   "n": 516
+  },
+  "(100.0, 200.0]": {
+   "mean_speed": 2.556,
+   "n": 437
+  },
+  "(200.0, 400.0]": {
+   "mean_speed": 2.542,
+   "n": 310
+  }
+ },
+ "adoption_speed_by_type": {
+  "1": {
+   "mean_speed": 2.615,
+   "n": 8132
+  },
+  "2": {
+   "mean_speed": 2.4,
+   "n": 6861
+  }
+ },
+ "adoption_speed_by_maturity": {
+  "1": {
+   "mean_speed": 2.358,
+   "n": 3395
+  },
+  "2": {
+   "mean_speed": 2.577,
+   "n": 10305
+  },
+  "3": {
+   "mean_speed": 2.459,
+   "n": 1260
+  },
+  "4": {
+   "mean_speed": 2.152,
+   "n": 33
+  }
+ },
+ "top_breeds": {
+  "Mixed Breed": 5927,
+  "Domestic Short Hair": 3634,
+  "Domestic Medium Hair": 1258,
+  "Tabby": 342,
+  "Domestic Long Hair": 296,
+  "Siamese": 264,
+  "Persian": 221,
+  "Labrador Retriever": 205
+ },
+ "top_states": {
+  "Selangor": 8714,
+  "Kuala Lumpur": 3845,
+  "Pulau Pinang": 843,
+  "Johor": 507,
+  "Perak": 420,
+  "Negeri Sembilan": 253,
+  "Melaka": 137,
+  "Kedah": 110
+ },
+ "petid_overlap": 0,
+ "rescuer_overlap_train_test": 0,
+ "test_has_target": false
+}

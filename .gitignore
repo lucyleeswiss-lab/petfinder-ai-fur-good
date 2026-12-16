@@ -1,0 +1,10 @@
+data/raw/
+data/images/
+data/tmp_img/
+*.zip
+__pycache__/
+.env
+
+internal/
+data/images/
+data/file_list.json

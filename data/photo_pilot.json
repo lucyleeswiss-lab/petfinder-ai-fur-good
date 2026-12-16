@@ -1,0 +1,130 @@
+{
+ "n_photos": 539,
+ "n_pets": 296,
+ "photo_stats_describe": {
+  "megapix": {
+   "mean": 0.15,
+   "std": 0.075
+  },
+  "brightness": {
+   "mean": 0.449,
+   "std": 0.112
+  },
+  "contrast": {
+   "mean": 0.216,
+   "std": 0.052
+  },
+  "sharpness": {
+   "mean": 0.013,
+   "std": 0.013
+  },
+  "colorfulness": {
+   "mean": 0.128,
+   "std": 0.074
+  },
+  "saturation": {
+   "mean": 0.254,
+   "std": 0.13
+  },
+  "edge_density": {
+   "mean": 0.059,
+   "std": 0.024
+  },
+  "filesize_kb": {
+   "mean": 23.538,
+   "std": 12.475
+  }
+ },
+ "spearman_photo_vs_adoption_speed": {
+  "n_photos": {
+   "rho": -0.0672,
+   "p": 0.24899,
+   "n": 296
+  },
+  "brightness_mean": {
+   "rho": 0.1072,
+   "p": 0.06558,
+   "n": 296
+  },
+  "contrast_mean": {
+   "rho": 0.1043,
+   "p": 0.07309,
+   "n": 296
+  },
+  "sharp_mean": {
+   "rho": 0.0414,
+   "p": 0.47839,
+   "n": 296
+  },
+  "colorful_mean": {
+   "rho": 0.0754,
+   "p": 0.19575,
+   "n": 296
+  },
+  "edge_mean": {
+   "rho": 0.0055,
+   "p": 0.92552,
+   "n": 296
+  },
+  "megapix_mean": {
+   "rho": 0.0184,
+   "p": 0.75211,
+   "n": 296
+  },
+  "sat_mean": {
+   "rho": 0.0387,
+   "p": 0.50671,
+   "n": 296
+  },
+  "dark_mean": {
+   "rho": 0.0048,
+   "p": 0.93444,
+   "n": 296
+  },
+  "file_kb_mean": {
+   "rho": 0.0045,
+   "p": 0.9389,
+   "n": 296
+  }
+ },
+ "cover_vs_rest": {
+  "sharpness": {
+   "mean_photo1": 0.0129,
+   "mean_photo2": 0.0126,
+   "n": 243
+  },
+  "brightness": {
+   "mean_photo1": 0.4473,
+   "mean_photo2": 0.4415,
+   "n": 243
+  },
+  "contrast": {
+   "mean_photo1": 0.2155,
+   "mean_photo2": 0.2149,
+   "n": 243
+  },
+  "colorfulness": {
+   "mean_photo1": 0.1252,
+   "mean_photo2": 0.1288,
+   "n": 243
+  }
+ },
+ "by_adoption_speed": {
+  "0": {
+   "n": 250,
+   "brightness_mean": 0.448,
+   "contrast_mean": 0.214,
+   "sharp_mean": 0.0,
+   "colorful_mean": 0.1,
+   "file_kb_mean": 24.0
+  },
+  "1": {
+   "n": 46,
+   "brightness_mean": 0.477,
+   "contrast_mean": 0.23,
+   "sharp_mean": 0.0,
+   "colorful_mean": 0.1,
+   "file_kb_mean": 24.0
+  }
+ }
+}

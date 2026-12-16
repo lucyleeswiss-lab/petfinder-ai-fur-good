@@ -1,0 +1,7 @@
+{
+ "macro_f1": 0.281,
+ "accuracy": 0.3642,
+ "qwk": 0.3089,
+ "auc_adopted_30d": 0.6744,
+ "note": "cold start: rescuer portfolio features removed"
+}

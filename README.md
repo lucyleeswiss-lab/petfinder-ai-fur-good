@@ -37,6 +37,7 @@ scripts/02_model.py           grouped-CV baselines + ordinal model, calibration,
 scripts/03_photo_pilot.py     photo-quality pilot (honest negative result)
 scripts/04_export_model.py    export the shipped model to web/model.json (+ parity fixture)
 scripts/05_size_sweep.py      model size vs accuracy sweep → data/model_size_sweep.json
+docs/WRITEUP.md               the Kaggle Writeup (≤1,500 words)
 docs/design.md                product, serving, cost and limitation design note
 docs/screenshots/             the images referenced here (headless Chromium, 2026-12-16)
 docs/rules-and-rubric.md      verified competition constraints summarised in English
@@ -178,4 +179,5 @@ raised, cost RM 0.
 - [x] Public GitHub repository push → https://github.com/lucyleeswiss-lab/petfinder-ai-fur-good
 - [x] Hosting: GitHub Pages (`gh-pages` branch, `web/` served at the site root) →
       https://lucyleeswiss-lab.github.io/petfinder-ai-fur-good/
-- [ ] 3-minute demo video, Writeup ≤1,500 words, Media Gallery
+- [x] Writeup → docs/WRITEUP.md (≤1,500 words)
+- [ ] 3-minute demo video (recorded locally, not committed), Media Gallery

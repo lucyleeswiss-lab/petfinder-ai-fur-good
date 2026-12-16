@@ -49,6 +49,14 @@ cd web && python3 -m http.server 8000    # browsers block local JSON reads from 
 # → http://localhost:8000/tests/selftest.html    inference parity test
 ```
 
+`web/tests/qa_headless.py` drives the same pages in headless Chromium (console errors, presets,
+fix list, donation, poster, bot filter, phone viewport) and regenerates `docs/screenshots/`:
+
+```bash
+pip install playwright && playwright install chromium
+python3 web/tests/qa_headless.py
+```
+
 The notebook runs on Kaggle (attach the *PetFinder.my Adoption Prediction* dataset) or locally:
 
 ```bash

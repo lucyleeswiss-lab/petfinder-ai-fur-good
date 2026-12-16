@@ -9,7 +9,9 @@ visitor's browser, so the running cost is $0.
 - Competition: https://www.kaggle.com/competitions/petfinder-ai-fur-good
 - Entry status: rules accepted (team `lucyleego`, 2026-12-16)
 - License: code MIT, documentation CC BY 4.0 (competition requires an OSI license for a winning entry)
-- Live demo: **not deployed yet** — `web/` is a complete static site; hosting is a separate decision
+- GitHub: https://github.com/lucyleeswiss-lab/petfinder-ai-fur-good
+- Live demo (GitHub Pages): **https://lucyleeswiss-lab.github.io/petfinder-ai-fur-good/**
+- Live self-test: https://lucyleeswiss-lab.github.io/petfinder-ai-fur-good/tests/selftest.html
 
 ![FurFund — desktop](docs/screenshots/desktop-default.png)
 
@@ -48,6 +50,9 @@ cd web && python3 -m http.server 8000    # browsers block local JSON reads from 
 # → http://localhost:8000            the app
 # → http://localhost:8000/tests/selftest.html    inference parity test
 ```
+
+Or open the deployed copy: https://lucyleeswiss-lab.github.io/petfinder-ai-fur-good/
+(the parity test is at `/tests/selftest.html`, also reachable from `/selftest.html`).
 
 `web/tests/qa_headless.py` drives the same pages in headless Chromium (console errors, presets,
 fix list, donation, poster, bot filter, phone viewport) and regenerates `docs/screenshots/`:
@@ -170,6 +175,7 @@ raised, cost RM 0.
 - [x] Static product: five sections, in-browser inference, counterfactual fix list, fund calculator,
       poster, engagement filter — verified in headless Chromium (0 console errors, desktop + 390 px)
 - [x] Public Kaggle notebook v1 (reproduces every number, writes the shipped artefacts)
-- [ ] Public GitHub repository push (needs an empty public repo from the account owner)
-- [ ] Hosting decision (Cloudflare Pages / GitHub Pages, both free) → live link for judging
+- [x] Public GitHub repository push → https://github.com/lucyleeswiss-lab/petfinder-ai-fur-good
+- [x] Hosting: GitHub Pages (`gh-pages` branch, `web/` served at the site root) →
+      https://lucyleeswiss-lab.github.io/petfinder-ai-fur-good/
 - [ ] 3-minute demo video, Writeup ≤1,500 words, Media Gallery

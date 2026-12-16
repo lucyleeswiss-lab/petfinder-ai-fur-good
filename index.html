@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FurFund — adoption speed and fundraising in your browser</title>
+<meta name="description" content="FurFund scores a rescued animal's listing, shows what to fix first, and prices the wait to adoption. Runs entirely in the browser: no server, no API key, no cost per user.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true" class="paw">
+        <ellipse cx="16" cy="21" rx="7.5" ry="6.5"/>
+        <ellipse cx="6.6" cy="13.4" rx="3.1" ry="3.9"/>
+        <ellipse cx="12.4" cy="8.6" rx="3" ry="4"/>
+        <ellipse cx="19.6" cy="8.6" rx="3" ry="4"/>
+        <ellipse cx="25.4" cy="13.4" rx="3.1" ry="3.9"/>
+      </svg>
+      <span class="wordmark">FurFund</span>
+      <span class="kicker">PetFinder.my · AI Fur Good</span>
+    </div>
+    <nav class="jump" aria-label="Sections">
+      <a href="#intake">Listing</a>
+      <a href="#fixes">Fix list</a>
+      <a href="#fund">Fund the wait</a>
+      <a href="#share">Share</a>
+    </nav>
+    <div class="pill" title="After the first page load nothing leaves this device">
+      <span class="dot"></span> 0 servers · 0 API keys · 0 cost per user
+    </div>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <!-- ───────────────────────── 1. intake ───────────────────────── -->
+  <section class="card intake" id="intake">
+    <div class="card-head">
+      <h1>Score a rescue listing</h1>
+      <p>Fill in what the adoption page will say. The model runs here, in your browser, as you type.</p>
+    </div>
+
+    <div class="presets" role="group" aria-label="Sample listings">
+      <span class="presets-label">Start from a sample:</span>
+      <div id="preset-buttons" class="preset-row"></div>
+    </div>
+
+    <form id="listing" class="form" autocomplete="off">
+      <fieldset class="seg">
+        <legend>Animal</legend>
+        <label class="seg-btn"><input type="radio" name="Type" value="2" checked><span>Cat</span></label>
+        <label class="seg-btn"><input type="radio" name="Type" value="1"><span>Dog</span></label>
+      </fieldset>
+
+      <div class="grid">
+        <label class="field"><span>Name</span>
+          <input id="f-Name" name="Name" type="text" placeholder="e.g. Mochi" value="Mochi">
+        </label>
+        <label class="field"><span>Age (months)</span>
+          <input id="f-Age" name="Age" type="number" min="0" max="300" step="1" value="3">
+        </label>
+        <label class="field"><span>Breed</span>
+          <select id="f-Breed1" name="Breed1"></select>
+        </label>
+        <label class="field"><span>Second breed <em>if mixed</em></span>
+          <select id="f-Breed2" name="Breed2"></select>
+        </label>
+        <label class="field"><span>Gender</span>
+          <select id="f-Gender" name="Gender"></select>
+        </label>
+        <label class="field"><span>Main colour</span>
+          <select id="f-Color1" name="Color1"></select>
+        </label>
+        <label class="field"><span>Second colour</span>
+          <select id="f-Color2" name="Color2"></select>
+        </label>
+        <label class="field"><span>Size</span>
+          <select id="f-MaturitySize" name="MaturitySize"></select>
+        </label>
+        <label class="field"><span>Fur</span>
+          <select id="f-FurLength" name="FurLength"></select>
+        </label>
+        <label class="field"><span>Vaccinated</span>
+          <select id="f-Vaccinated" name="Vaccinated"></select>
+        </label>
+        <label class="field"><span>Dewormed</span>
+          <select id="f-Dewormed" name="Dewormed"></select>
+        </label>
+        <label class="field"><span>Sterilised</span>
+          <select id="f-Sterilized" name="Sterilized"></select>
+        </label>
+        <label class="field"><span>Health</span>
+          <select id="f-Health" name="Health"></select>
+        </label>
+        <label class="field"><span>Animals in this litter</span>
+          <input id="f-Quantity" name="Quantity" type="number" min="1" max="20" step="1" value="1">
+        </label>
+        <label class="field"><span>Adoption fee (RM)</span>
+          <input id="f-Fee" name="Fee" type="number" min="0" max="3000" step="1" value="0">
+        </label>
+        <label class="field"><span>State</span>
+          <select id="f-State" name="State"></select>
+        </label>
+        <label class="field"><span>Photos on the listing</span>
+          <input id="f-PhotoAmt" name="PhotoAmt" type="number" min="0" max="30" step="1" value="5">
+        </label>
+        <label class="field"><span>Videos</span>
+          <input id="f-VideoAmt" name="VideoAmt" type="number" min="0" max="8" step="1" value="1">
+        </label>
+      </div>
+
+      <label class="field desc"><span>Description <em id="wordcount">0 words</em></span>
+        <textarea id="f-Description" name="Description" rows="5" spellcheck="true"
+          placeholder="What the listing will say. Sixty words or more is the single strongest thing a rescuer controls."></textarea>
+      </label>
+
+      <div class="form-actions">
+        <button type="button" id="apply-all" class="btn ghost">Apply the fix list to this form</button>
+        <button type="button" id="reset" class="btn ghost">Reset</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ───────────────────────── 2. score ───────────────────────── -->
+  <aside class="card score" id="score-card" aria-live="polite">
+    <div class="score-head">
+      <span class="eyebrow">Adoption Speed Score</span>
+      <span id="band" class="chip">—</span>
+    </div>
+    <div class="score-big"><span id="score">–</span><small>/ 100</small></div>
+    <p class="score-line">Calibrated chance of adoption <b>within 30 days</b>: <b id="p30">–</b></p>
+
+    <div class="wait">
+      <div class="wait-main">Typical wait <b id="wait-median">–</b></div>
+      <div class="wait-sub">middle 50% of outcomes: <span id="wait-band">–</span></div>
+      <div class="wait-sub">expected length (used for the budget): <b id="wait-mean">–</b></div>
+    </div>
+
+    <div class="dist" id="dist" aria-label="Predicted outcome distribution"></div>
+
+    <dl class="mini-stats">
+      <div><dt>within a week</dt><dd id="p7">–</dd></div>
+      <div><dt>within 30 days</dt><dd id="p30b">–</dd></div>
+      <div><dt>still waiting at 100 days</dt><dd id="p100">–</dd></div>
+    </dl>
+
+    <p class="note" id="calnote">
+      The 30-day probability is isotonic-calibrated on 14,993 out-of-fold predictions; the classes
+      keep the model's own shape. Model: 4 gradient-boosted hazards, 11,600 tree nodes, 277 KB,
+      evaluated on this device.
+    </p>
+    <p class="note strong" id="benchmark">…</p>
+  </aside>
+
+  <!-- ───────────────────────── 3. fix list ───────────────────────── -->
+  <section class="card wide" id="fixes">
+    <div class="card-head">
+      <h2>What to fix first</h2>
+      <p>Each row re-runs the same model on <em>this</em> profile with that one field changed. The
+        lift is the change in the 30-day probability, not a rule of thumb.</p>
+    </div>
+    <div id="fixes-list" class="fixes"></div>
+    <p class="note">Lifts are computed for this animal alone. In the notebook the same procedure
+      averages +1.7 pp for a 60-word description and +0.9 pp for three photos across 2,999 held-out
+      listings; individual animals move more or less.</p>
+  </section>
+
+  <!-- ───────────────────────── 4. fund ───────────────────────── -->
+  <section class="card wide" id="fund">
+    <div class="card-head">
+      <h2>Fund the wait</h2>
+      <p>The goal is arithmetic you can check: care costs plus the expected number of days of food
+        and boarding. Only the number of days comes from the model.</p>
+    </div>
+
+    <div class="fund-grid">
+      <div class="fund-inputs">
+        <label class="field"><span>Expected days in care</span>
+          <input id="u-days" type="number" min="0" max="365" step="1" value="30">
+        </label>
+        <button type="button" id="use-model" class="btn small">Use the model's estimate (<span id="mdays">–</span> days)</button>
+        <label class="field"><span>Food &amp; boarding per day (RM)</span>
+          <input id="u-daily" type="number" min="0" max="200" step="1" value="12">
+        </label>
+        <label class="field"><span>Vet &amp; treatment (RM, one-off)</span>
+          <input id="u-vet" type="number" min="0" max="20000" step="10" value="450">
+        </label>
+        <label class="field"><span>Other one-off costs (RM)</span>
+          <input id="u-other" type="number" min="0" max="20000" step="10" value="0">
+        </label>
+      </div>
+
+      <div class="fund-out">
+        <div class="goal">
+          <span class="eyebrow">Goal</span>
+          <div class="goal-amount">RM <span id="goal">–</span></div>
+          <div class="goal-sub" id="goal-sub">–</div>
+        </div>
+        <ol class="ladder" id="ladder"></ol>
+      </div>
+    </div>
+
+    <div class="donate">
+      <div class="donate-left">
+        <div class="donate-head">
+          <h3>Simulated donation</h3>
+          <span class="demo-badge">DEMO — no card, no money moves</span>
+        </div>
+        <div class="chips" id="amounts">
+          <button type="button" class="chip-btn" data-amount="15">RM 15</button>
+          <button type="button" class="chip-btn is-on" data-amount="25">RM 25</button>
+          <button type="button" class="chip-btn" data-amount="50">RM 50</button>
+          <button type="button" class="chip-btn" data-amount="100">RM 100</button>
+        </div>
+        <button type="button" id="donate" class="btn">Simulate a donation</button>
+        <label class="check"><input type="checkbox" id="sponsor" checked>
+          <span>A sponsor doubles the first RM 100 donated <em>(demo slot)</em></span></label>
+        <div class="progress"><div class="bar" id="bar"></div></div>
+        <div class="progress-label"><span id="raised">RM 0</span> of <span id="goal2">RM –</span>
+          <span id="matched-note" class="muted"></span></div>
+      </div>
+      <div class="offsets">
+        <div class="offsets-head">
+          <h3>Per 1,000 page visitors</h3>
+          <p>Conversion and gift size are external charity benchmarks, not measured on PetFinder data.</p>
+        </div>
+        <table class="bench-table">
+          <thead><tr><th>scenario</th><th>conversion</th><th>raised</th></tr></thead>
+          <tbody>
+            <tr><td>conservative</td><td>0.3% · 3 gifts of RM 15</td><td>RM 45</td></tr>
+            <tr><td>base</td><td>1.0% · 10 gifts of RM 20</td><td>RM 200</td></tr>
+            <tr><td>strong</td><td>2.5% · 25 gifts of RM 25</td><td>RM 625</td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="2">hosting + inference cost</td><td>RM 0.00</td></tr></tfoot>
+        </table>
+        <p class="note">Static files, client-side inference: 277 KB model (66 KB gzipped) once, then
+          nothing per visit. Cost per 1,000 active users: <b>$0.00</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── 5. share ───────────────────────── -->
+  <section class="card wide" id="share">
+    <div class="card-head">
+      <h2>Share, and count only real shares</h2>
+      <p>Spawned from this page in one tap. Sponsor money is credited against <em>verified</em>
+        engagement only — a signed token, a per-session limit, and behaviour checks.</p>
+    </div>
+
+    <div class="share-grid">
+      <div class="poster-wrap">
+        <canvas id="poster" width="1080" height="1350" aria-label="Shareable poster"></canvas>
+        <div class="poster-actions">
+          <button type="button" id="download" class="btn">Download poster (PNG)</button>
+        </div>
+      </div>
+
+      <div class="share-right">
+        <label class="field"><span>Share text</span>
+          <textarea id="share-text" rows="5" readonly></textarea>
+        </label>
+        <div class="share-row">
+          <button type="button" id="copy" class="btn ghost">Copy text</button>
+          <span id="copy-note" class="muted"></span>
+        </div>
+
+        <div class="botlab">
+          <div class="donate-head">
+            <h3>Engagement filter — live demo</h3>
+            <span class="demo-badge">client-side rules</span>
+          </div>
+          <p class="note">A share is credited if (1) its token carries this session's signature,
+            (2) the visitor spent at least 2.5 s on the page with pointer movement, and (3) this
+            session has not already used its three credits.</p>
+          <div class="share-row">
+            <button type="button" id="sim-human" class="btn ghost">Record a human share</button>
+            <button type="button" id="sim-bot" class="btn ghost">Record a bot farm ×12</button>
+          </div>
+          <div class="counters">
+            <div><span id="v-count">0</span><small>verified</small></div>
+            <div><span id="r-count">0</span><small>rejected</small></div>
+            <div><span id="s-credit">RM 0</span><small>sponsor credit</small></div>
+          </div>
+          <ul class="events" id="events"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card wide facts">
+    <h2>Under the hood</h2>
+    <div class="fact-grid">
+      <div><b>4</b><span>cumulative-hazard tree ensembles (P(y &gt; k), k = 0..3)</span></div>
+      <div><b>11,600</b><span>tree nodes exported to JSON — 277 KB, 66 KB gzipped</span></div>
+      <div><b>7.3e-06</b><span>max difference from scikit-learn's own margins, held-out rows</span></div>
+      <div><b>0.69</b><span>AUC for "adopted within 30 days", 5-fold CV grouped by rescuer</span></div>
+      <div><b>0</b><span>network requests after the page loads — inference is local</span></div>
+      <div><b>0</b><span>API keys, accounts or per-request billing to keep alive through judging</span></div>
+    </div>
+    <p class="note">Validation, calibration and the export are reproducible in
+      <code>notebooks/furfund_v1_reproduce.ipynb</code>. Model quality is moderate (QWK ≈ 0.33):
+      this page is guidance with a range, never a gate that hides an animal from donors.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <span>FurFund — a zero-cost digital fundraising prototype for PetFinder.my, shelters and rescuers.</span>
+  <span class="muted">Code MIT · documentation CC BY 4.0</span>
+</footer>
+
+<div class="mobilebar" id="mobilebar">
+  <div><b id="mb-score">–</b><small>score</small></div>
+  <div><b id="mb-wait">–</b><small>median wait</small></div>
+  <a href="#fixes">Fix list →</a>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

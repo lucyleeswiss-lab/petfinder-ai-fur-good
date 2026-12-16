@@ -1,0 +1,164 @@
+{
+ "versions": {
+  "pandas": "3.1.2",
+  "numpy": "2.5.4",
+  "scikit-learn": "1.10.0"
+ },
+ "dataset": {
+  "train_rows": 14993,
+  "test_rows": 3972,
+  "rescuers": 5595,
+  "label_share": {
+   "0": 0.0273,
+   "1": 0.2061,
+   "2": 0.2693,
+   "3": 0.2174,
+   "4": 0.2799
+  }
+ },
+ "cv": {
+  "majority": {
+   "macro_f1": 0.0875,
+   "accuracy": 0.2799,
+   "qwk": 0.0,
+   "auc30d": null
+  },
+  "logistic (7 fields)": {
+   "macro_f1": 0.2261,
+   "accuracy": 0.3479,
+   "qwk": 0.1765,
+   "auc30d": 0.6127
+  },
+  "HistGB multiclass": {
+   "macro_f1": 0.2834,
+   "accuracy": 0.3693,
+   "qwk": 0.2991,
+   "auc30d": 0.671
+  },
+  "HistGB ordinal, cold start (350x31)": {
+   "macro_f1": 0.281,
+   "accuracy": 0.3642,
+   "qwk": 0.3089,
+   "auc30d": 0.6744
+  },
+  "HistGB ordinal, cold start, shipped (100x15)": {
+   "macro_f1": 0.2829,
+   "accuracy": 0.3792,
+   "qwk": 0.3269,
+   "auc30d": 0.6901
+  },
+  "HistGB ordinal + rescuer history (350x31)": {
+   "macro_f1": 0.2977,
+   "accuracy": 0.3795,
+   "qwk": 0.3353,
+   "auc30d": 0.6841
+  }
+ },
+ "confusion_multiclass": [
+  [
+   0,
+   148,
+   101,
+   49,
+   112
+  ],
+  [
+   15,
+   1011,
+   1026,
+   407,
+   631
+  ],
+  [
+   9,
+   940,
+   1393,
+   606,
+   1089
+  ],
+  [
+   8,
+   627,
+   977,
+   641,
+   1006
+  ],
+  [
+   5,
+   423,
+   796,
+   481,
+   2492
+  ]
+ ],
+ "per_class_f1_multiclass": [
+  0.0,
+  0.3241,
+  0.3345,
+  0.2355,
+  0.5231
+ ],
+ "calibration": {
+  "shipped_curve": "P(adopted <= 30 days)",
+  "curves": [
+   {
+    "curve": "P(y<=0)",
+    "breakpoints": 34,
+    "ece_before": 0.0084,
+    "ece_after": 0.0005,
+    "brier_before": 0.0266,
+    "brier_after": 0.0263,
+    "max_table_error": 0.0
+   },
+   {
+    "curve": "P(y<=1)",
+    "breakpoints": 60,
+    "ece_before": 0.0113,
+    "ece_after": 0.0019,
+    "brier_before": 0.1655,
+    "brier_after": 0.165,
+    "max_table_error": 0.0
+   },
+   {
+    "curve": "P(y<=2)",
+    "breakpoints": 70,
+    "ece_before": 0.0089,
+    "ece_after": 0.0019,
+    "brier_before": 0.2224,
+    "brier_after": 0.2218,
+    "max_table_error": 0.0
+   }
+  ]
+ },
+ "counterfactual": {
+  "held_out_n": 2999,
+  "base_p30": 0.5092,
+  "lift_pp": {
+   "description to 60+ words": 1.69,
+   "resolve vaccination status (-> Yes)": 1.1,
+   "set the fee to 0": 0.97,
+   "at least 3 photos": 0.88,
+   "add a video": -0.23
+  }
+ },
+ "importance_top10": {
+  "age_log": 0.0368,
+  "breed1": 0.035,
+  "desc_words": 0.0267,
+  "desc_chars": 0.0238,
+  "photo_amt": 0.0174,
+  "sterilized": 0.0107,
+  "quantity": 0.0088,
+  "furlength": 0.0084,
+  "color1": 0.0076,
+  "vaccinated": 0.0074
+ },
+ "export": {
+  "iters": 100,
+  "leaves": 15,
+  "total_nodes": 11600,
+  "model_json_kb": 276.9,
+  "model_json_gzip_kb": 65.7,
+  "max_parity_diff_vs_sklearn": 7.289e-06
+ }
+}

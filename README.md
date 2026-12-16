@@ -33,8 +33,12 @@ redistribution to non-participants). Reproduce it with the Kaggle API after join
 python -m kaggle competitions download -c petfinder-ai-fur-good -p data/raw --unzip
 ```
 
-The full archive is 3.12 GB (≈600 files); this workspace also serves individual files, which
-is how the CSV files and the photo sample were fetched.
+The full archive is 3.12 GB (≈600 files, mostly listing photos). Note two workspace limits hit
+here: a single file cannot exceed **512 MiB** (writing a larger file fails with `OSError: [Errno 27]
+File too large`), so `download-all` cannot be saved whole, and the file list API rate-limits
+after ~15 paged requests. The CSV files and the photo sample were therefore fetched one file at a
+time through the Kaggle API (`competitions.CompetitionApiService/DownloadDataFile`, which needs
+the full path, e.g. `petfinder-adoption-prediction/train/train.csv`).
 
 ## Headline results (2026-12-16)
 
